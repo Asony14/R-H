@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حسين ورانيا | ذكرياتنا الخاصة</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Amiri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        amiri: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        cream: '#FAF7F2',
+                        sand: '#F2EBE1',
+                        gold: '#C5A059',
+                        goldDark: '#A6803B',
+                        roseSoft: '#D4A5A5',
+                        charcoal: '#2C2825',
+                        muted: '#6E655E',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #FAF7F2;
+            color: #2C2825;
+        }
+        .font-poetic {
+            font-family: 'Amiri', serif;
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF7F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5A059;
+            border-radius: 9999px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(197, 160, 89, 0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold/20 selection:text-charcoal">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-11/12 max-w-md pointer-events-none"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="fixed inset-0 z-50 bg-cream flex flex-col items-center justify-center transition-opacity duration-500">
+        <div class="w-16 h-16 rounded-full border-4 border-gold/20 border-t-gold animate-spin mb-4"></div>
+        <p class="font-poetic text-2xl text-charcoal">حسين ورانيا...</p>
+    </div>
+
+    <!-- ==================== LOGIN SCREEN ==================== -->
+    <div id="login-screen" class="hidden min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-cream via-sand to-cream relative overflow-hidden">
+        <!-- Decorative Elements -->
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-gold/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-roseSoft/20 blur-3xl pointer-events-none"></div>
+
+        <div class="glass-card w-full max-w-md rounded-3xl shadow-xl p-8 sm:p-10 relative z-10 fade-in">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gold/10 text-gold mb-4 border border-gold/20">
+                    <i class="fa-solid fa-heart text-2xl"></i>
+                </div>
+                <h1 class="font-poetic text-4xl font-bold text-charcoal mb-2">حسين ورانيا</h1>
+                <p class="text-sm text-muted">مساحتنا الخاصة المحمية لحفظ الذكريات، الصور، والرسائل</p>
+            </div>
+
+            <form id="login-form" class="space-y-5">
+                <div>
+                    <label for="login-email" class="block text-sm font-medium text-charcoal mb-1.5">اليوزر (اسم المستخدم)</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 right-3.5 flex items-center text-gold">
+                            <i class="fa-regular fa-user"></i>
+                        </span>
+                        <input type="text" id="login-email" required placeholder="أدخل اليوزر هنا..."
+                            class="w-full pr-10 pl-4 py-3 rounded-xl border border-gold/30 bg-white/80 focus:outline-none focus:ring-2 focus:ring-gold/40 focus:border-gold transition text-right" dir="rtl">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="login-password" class="block text-sm font-medium text-charcoal mb-1.5">الرمز السري</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 right-3.5 flex items-center text-gold">
+                            <i class="fa-solid fa-lock"></i>
+                        </span>
+                        <input type="password" id="login-password" required placeholder="••••••••"
+                            class="w-full pr-10 pl-4 py-3 rounded-xl border border-gold/30 bg-white/80 focus:outline-none focus:ring-2 focus:ring-gold/40 focus:border-gold transition text-right" dir="rtl">
+                    </div>
+                </div>
+
+                <div id="login-error" class="hidden text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl p-3 text-center"></div>
+
+                <button type="submit" id="login-submit-btn"
+                    class="w-full py-3.5 px-6 rounded-xl bg-charcoal hover:bg-goldDark text-cream font-semibold shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2">
+                    <span>دخول إلى عالمنا</span>
+                    <i class="fa-solid fa-arrow-left text-sm"></i>
+                </button>
+            </form>
+
+            <div class="mt-6 pt-5 border-t border-gold/20 text-center">
+                <p class="text-xs text-muted flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-shield-halved text-gold"></i>
+                    <span>الدخول محصور بالحسابات المعتمدة فقط</span>
+                </p>
+                <!-- Hidden setup option for first-time account creation in preview/test if needed -->
+                <button id="toggle-demo-info" type="button" class="mt-3 text-xs text-goldDark hover:underline">
+                    معلومات الدخول الآمن
+                </button>
+                <div id="demo-info-box" class="hidden mt-2 p-3 rounded-xl bg-sand/70 text-xs text-muted text-right leading-relaxed">
+                    هذا الموقع مرتبط بـ Firebase Authentication. يمكنك تسجيل الدخول ببريدك الإلكتروني وكلمة المرور المعتمدة، أو إنشاء حسابك الأول من لوحة تحكم Firebase ثم إغلاق التسجيل العام تماماً.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN APP ==================== -->
+    <div id="app-screen" class="hidden min-h-screen flex flex-col">
+
+        <!-- Navbar -->
+        <header class="sticky top-0 z-30 glass-card border-b border-gold/20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-gold/15 text-gold flex items-center justify-center">
+                        <i class="fa-solid fa-heart text-sm"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-poetic text-2xl font-bold text-charcoal leading-none">حسين ورانيا</h2>
+                        <span class="text-[11px] text-muted hidden sm:inline">حكايتنا المحفوظة للأبد</span>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs (Desktop) -->
+                <nav class="hidden md:flex items-center gap-1 bg-sand/60 p-1 rounded-2xl">
+                    <button data-tab="dashboard" class="nav-tab active-tab px-4 py-2 rounded-xl text-sm font-medium transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-house"></i> الرئيسية
+                    </button>
+                    <button data-tab="timeline" class="nav-tab px-4 py-2 rounded-xl text-sm font-medium transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-clock-rotate-left"></i> الذكريات
+                    </button>
+                    <button data-tab="gallery" class="nav-tab px-4 py-2 rounded-xl text-sm font-medium transition-all flex items-center gap-2">
+                        <i class="fa-regular fa-images"></i> الصور
+                    </button>
+                    <button data-tab="letters" class="nav-tab px-4 py-2 rounded-xl text-sm font-medium transition-all flex items-center gap-2">
+                        <i class="fa-regular fa-envelope"></i> الرسائل
+                    </button>
+                    <button data-tab="chat" class="nav-tab px-4 py-2 rounded-xl text-sm font-medium transition-all flex items-center gap-2">
+                        <i class="fa-regular fa-comments"></i> محادثة مفتوحة
+                    </button>
+                </nav>
+
+                <div class="flex items-center gap-2">
+                    <button id="open-settings-btn" title="الإعدادات"
+                        class="w-10 h-10 rounded-xl bg-sand/70 hover:bg-gold/20 text-charcoal transition flex items-center justify-center">
+                        <i class="fa-solid fa-gear"></i>
+                    </button>
+                    <button id="logout-btn" title="تسجيل الخروج"
+                        class="px-3 h-10 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-sm font-medium transition flex items-center gap-2">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span class="hidden sm:inline">خروج</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-24 md:pb-10">
+
+            <!-- ===== TAB 1: DASHBOARD ===== -->
+            <section id="tab-dashboard" class="tab-content fade-in space-y-6">
+                <!-- Hero Banner -->
+                <div class="relative rounded-3xl overflow-hidden bg-gradient-to-l from-charcoal via-[#3D352E] to-charcoal text-cream p-8 sm:p-12 shadow-xl">
+                    <div class="absolute top-0 left-0 w-full h-full opacity-15 pointer-events-none"
+                         style="background-image: radial-gradient(#C5A059 1px, transparent 1px); background-size: 24px 24px;"></div>
+                    <div class="relative z-10 text-center max-w-2xl mx-auto">
+                        <span class="inline-block px-4 py-1 rounded-full bg-gold/20 border border-gold/40 text-gold text-xs mb-4">
+                            <i class="fa-solid fa-sparkles ml-1"></i> قصتنا الجميلة
+                        </span>
+                        <h1 class="font-poetic text-4xl sm:text-6xl font-bold mb-3">حسين ورانيا</h1>
+                        <p id="welcome-quote" class="font-poetic text-xl sm:text-2xl text-cream/85 italic">
+                            "في كل يوم يمر، تزداد حكايتنا جمالاً ويبقى حبنا هو الملاذ الأجمل."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Live Relationship Counter -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                        <div>
+                            <h3 class="text-lg font-bold text-charcoal flex items-center gap-2">
+                                <i class="fa-regular fa-calendar-check text-gold"></i>
+                                عداد أيامنا معاً
+                            </h3>
+                            <p class="text-sm text-muted">منذ تاريخ: <span id="display-start-date" class="font-semibold text-goldDark">--/--/----</span></p>
+                        </div>
+                        <button onclick="openSettingsModal()" class="text-sm text-goldDark hover:underline flex items-center gap-1 self-start sm:self-auto">
+                            <i class="fa-solid fa-pen text-xs"></i> تعديل التاريخ
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 text-center">
+                        <div class="bg-sand/60 rounded-2xl p-4 border border-gold/15">
+                            <div id="cnt-years" class="text-3xl sm:text-4xl font-bold text-charcoal font-cairo">0</div>
+                            <div class="text-xs sm:text-sm text-muted mt-1">سنة</div>
+                        </div>
+                        <div class="bg-sand/60 rounded-2xl p-4 border border-gold/15">
+                            <div id="cnt-months" class="text-3xl sm:text-4xl font-bold text-charcoal font-cairo">0</div>
+                            <div class="text-xs sm:text-sm text-muted mt-1">شهر</div>
+                        </div>
+                        <div class="bg-sand/60 rounded-2xl p-4 border border-gold/15">
+                            <div id="cnt-days" class="text-3xl sm:text-4xl font-bold text-charcoal font-cairo">0</div>
+                            <div class="text-xs sm:text-sm text-muted mt-1">يوم</div>
+                        </div>
+                        <div class="bg-sand/60 rounded-2xl p-4 border border-gold/15">
+                            <div id="cnt-hours" class="text-3xl sm:text-4xl font-bold text-goldDark font-cairo">0</div>
+                            <div class="text-xs sm:text-sm text-muted mt-1">ساعة</div>
+                        </div>
+                        <div class="bg-sand/60 rounded-2xl p-4 border border-gold/15 col-span-2 sm:col-span-1">
+                            <div id="cnt-minutes" class="text-3xl sm:text-4xl font-bold text-goldDark font-cairo">0</div>
+                            <div class="text-xs sm:text-sm text-muted mt-1">دقيقة</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div onclick="switchTab('timeline')" class="glass-card rounded-2xl p-5 flex items-center gap-4 cursor-pointer hover:border-gold transition">
+                        <div class="w-12 h-12 rounded-2xl bg-gold/15 text-gold flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                        </div>
+                        <div>
+                            <div id="stat-memories" class="text-2xl font-bold text-charcoal">0</div>
+                            <div class="text-sm text-muted">ذكرى محفوظة</div>
+                        </div>
+                    </div>
+                    <div onclick="switchTab('gallery')" class="glass-card rounded-2xl p-5 flex items-center gap-4 cursor-pointer hover:border-gold transition">
+                        <div class="w-12 h-12 rounded-2xl bg-roseSoft/25 text-[#A86B6B] flex items-center justify-center text-xl">
+                            <i class="fa-regular fa-images"></i>
+                        </div>
+                        <div>
+                            <div id="stat-photos" class="text-2xl font-bold text-charcoal">0</div>
+                            <div class="text-sm text-muted">صورة في المعرض</div>
+                        </div>
+                    </div>
+                    <div onclick="switchTab('letters')" class="glass-card rounded-2xl p-5 flex items-center gap-4 cursor-pointer hover:border-gold transition">
+                        <div class="w-12 h-12 rounded-2xl bg-charcoal/10 text-charcoal flex items-center justify-center text-xl">
+                            <i class="fa-regular fa-envelope"></i>
+                        </div>
+                        <div>
+                            <div id="stat-letters" class="text-2xl font-bold text-charcoal">0</div>
+                            <div class="text-sm text-muted">رسالة وخاطرة</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== TAB 2: TIMELINE (MEMORIES) ===== -->
+            <section id="tab-timeline" class="tab-content hidden fade-in space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="font-poetic text-3xl font-bold text-charcoal">الخط الزمني للذكريات</h2>
+                        <p class="text-sm text-muted">كل لحظة حلوة مرّينا بيها محفوظة هنا</p>
+                    </div>
+                    <button onclick="openMemoryModal()"
+                        class="px-5 py-2.5 rounded-xl bg-charcoal hover:bg-goldDark text-cream text-sm font-medium shadow-md transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>إضافة ذكرى جديدة</span>
+                    </button>
+                </div>
+
+                <div id="timeline-list" class="relative space-y-6 before:content-[''] before:absolute before:top-0 before:bottom-0 before:right-4 sm:before:right-1/2 before:w-0.5 before:bg-gold/30">
+                    <!-- Dynamic Memories Here -->
+                </div>
+            </section>
+
+            <!-- ===== TAB 3: GALLERY ===== -->
+            <section id="tab-gallery" class="tab-content hidden fade-in space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="font-poetic text-3xl font-bold text-charcoal">معرض الصور</h2>
+                        <p class="text-sm text-muted">لقطاتنا المفضلة في مكان واحد</p>
+                    </div>
+                    <button onclick="openPhotoModal()"
+                        class="px-5 py-2.5 rounded-xl bg-charcoal hover:bg-goldDark text-cream text-sm font-medium shadow-md transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-camera"></i>
+                        <span>إضافة صورة</span>
+                    </button>
+                </div>
+
+                <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Dynamic Photos Here -->
+                </div>
+            </section>
+
+            <!-- ===== TAB 4: LETTERS ===== -->
+            <section id="tab-letters" class="tab-content hidden fade-in space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="font-poetic text-3xl font-bold text-charcoal">الرسائل والخواطر</h2>
+                        <p class="text-sm text-muted">كلمات من القلب بين حسين ورانيا</p>
+                    </div>
+                    <button onclick="openLetterModal()"
+                        class="px-5 py-2.5 rounded-xl bg-charcoal hover:bg-goldDark text-cream text-sm font-medium shadow-md transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                        <span>كتابة رسالة</span>
+                    </button>
+                </div>
+
+                <div id="letters-list" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Dynamic Letters Here -->
+                </div>
+            </section>
+
+            <!-- ===== TAB 5: OPEN CHAT ===== -->
+            <section id="tab-chat" class="tab-content hidden fade-in">
+                <div class="glass-card rounded-3xl shadow-sm overflow-hidden flex flex-col h-[calc(100vh-12rem)] min-h-[480px] max-h-[720px] border border-gold/25">
+                    <!-- Chat Header -->
+                    <div class="px-5 py-4 bg-sand/70 border-b border-gold/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-gold/20 text-goldDark flex items-center justify-center">
+                                <i class="fa-regular fa-comments text-lg"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-poetic text-2xl font-bold text-charcoal leading-none">محادثة مفتوحة</h2>
+                                <span class="text-xs text-muted flex items-center gap-1.5 mt-1">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+                                    متصل لحظياً بين حسين ورانيا
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                            <!-- Silent Vibration Signal Button: أريد نحجي -->
+                            <button type="button" id="talk-now-btn"
+                                title="يرسل اهتزاز متواصل صامت للهاتف الآخر (بدون إشعار نظام). يعمل أثناء فتح الصفحة على متصفحات الأندرويد الداعمة."
+                                class="px-3.5 py-1.5 rounded-xl bg-roseSoft/30 hover:bg-roseSoft text-charcoal border border-roseSoft text-xs font-bold transition flex items-center gap-1.5 shadow-sm active:scale-95">
+                                <span class="relative flex h-2.5 w-2.5">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+                                </span>
+                                <span>أريد نحجي</span>
+                            </button>
+
+                            <!-- Notification Bell Toggle -->
+                            <button type="button" id="chat-notif-toggle" title="تفعيل/إيقاف إشعارات الهاتف وصوت الرسائل"
+                                class="w-9 h-9 rounded-xl bg-white/80 hover:bg-gold/20 border border-gold/25 text-muted transition flex items-center justify-center">
+                                <i id="chat-notif-icon" class="fa-regular fa-bell-slash text-sm"></i>
+                            </button>
+
+                            <!-- Quick Sender Switcher -->
+                            <div class="flex items-center gap-1.5 bg-white/80 p-1 rounded-2xl border border-gold/20">
+                                <span class="text-xs text-muted px-2 hidden sm:inline">أتحدث باسم:</span>
+                                <button type="button" data-sender="حسين" id="sender-btn-hussein"
+                                    class="chat-sender-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition bg-charcoal text-cream shadow-sm">
+                                    حسين
+                                </button>
+                                <button type="button" data-sender="رانيا" id="sender-btn-rania"
+                                    class="chat-sender-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition text-muted hover:text-charcoal">
+                                    رانيا
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Silent Vibration Active Banner (Shown ONLY on recipient device when active) -->
+                    <div id="talk-now-banner" class="hidden px-4 py-3 bg-charcoal text-cream border-b border-gold/40 flex flex-col sm:flex-row items-center justify-between gap-2 fade-in">
+                        <div class="flex items-center gap-2.5 text-sm">
+                            <i class="fa-solid fa-mobile-screen-button text-gold animate-bounce text-lg"></i>
+                            <span id="talk-now-banner-text" class="font-medium">الطرف الآخر يريد أن يتحدث معك الآن (اهتزاز صامت)</span>
+                        </div>
+                        <button type="button" id="stop-vibration-btn"
+                            class="px-4 py-1.5 rounded-xl bg-gold hover:bg-goldDark text-charcoal font-bold text-xs transition shadow">
+                            أني موجود/ة - إيقاف الاهتزاز
+                        </button>
+                    </div>
+
+                    <!-- Chat Messages Area -->
+                    <div id="chat-messages" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-gradient-to-b from-cream/50 to-sand/30">
+                        <!-- Dynamic Chat Messages Here -->
+                    </div>
+
+                    <!-- Sticker / Emoji / Media Drawer -->
+                    <div id="chat-drawer" class="hidden border-t border-gold/20 bg-white/95 backdrop-blur-md">
+                        <div class="flex items-center justify-between px-3 py-2 border-b border-gold/15 bg-sand/40">
+                            <div class="flex items-center gap-1">
+                                <button type="button" data-drawer-tab="stickers" class="drawer-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-charcoal text-cream transition">
+                                    <i class="fa-regular fa-heart ml-1"></i>ملصقات رومانسية
+                                </button>
+                                <button type="button" data-drawer-tab="emoji" class="drawer-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold text-muted hover:text-charcoal transition">
+                                    <i class="fa-regular fa-face-smile ml-1"></i>إيموجي
+                                </button>
+                                <button type="button" data-drawer-tab="media" class="drawer-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold text-muted hover:text-charcoal transition">
+                                    <i class="fa-solid fa-paperclip ml-1"></i>وسائط وملفات
+                                </button>
+                            </div>
+                            <button type="button" id="close-chat-drawer" class="w-7 h-7 rounded-lg hover:bg-sand text-muted flex items-center justify-center">
+                                <i class="fa-solid fa-xmark text-sm"></i>
+                            </button>
+                        </div>
+
+                        <!-- Stickers Panel -->
+                        <div id="drawer-panel-stickers" class="drawer-panel p-3 grid grid-cols-3 sm:grid-cols-6 gap-2 max-h-52 overflow-y-auto">
+                            <!-- Filled dynamically -->
+                        </div>
+
+                        <!-- Emoji Panel -->
+                        <div id="drawer-panel-emoji" class="drawer-panel hidden p-3 grid grid-cols-7 sm:grid-cols-10 gap-1.5 max-h-52 overflow-y-auto text-2xl text-center">
+                            <!-- Filled dynamically -->
+                        </div>
+
+                        <!-- Rich Media Panel -->
+                        <div id="drawer-panel-media" class="drawer-panel hidden p-4 grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-52 overflow-y-auto">
+                            <label class="cursor-pointer flex flex-col items-center justify-center gap-1.5 p-3 rounded-2xl bg-sand/60 hover:bg-gold/15 border border-gold/20 transition text-center">
+                                <i class="fa-regular fa-image text-xl text-goldDark"></i>
+                                <span class="text-xs font-bold text-charcoal">إرسال صورة / ملصق</span>
+                                <input type="file" id="chat-image-input" accept="image/*" class="hidden">
+                            </label>
+                            <button type="button" id="chat-voice-btn" class="flex flex-col items-center justify-center gap-1.5 p-3 rounded-2xl bg-sand/60 hover:bg-roseSoft/25 border border-gold/20 transition text-center">
+                                <i id="chat-voice-icon" class="fa-solid fa-microphone text-xl text-charcoal"></i>
+                                <span id="chat-voice-label" class="text-xs font-bold text-charcoal">تسجيل رسالة صوتية</span>
+                            </button>
+                            <label class="cursor-pointer flex flex-col items-center justify-center gap-1.5 p-3 rounded-2xl bg-sand/60 hover:bg-gold/15 border border-gold/20 transition text-center col-span-2 sm:col-span-1">
+                                <i class="fa-regular fa-file-lines text-xl text-charcoal"></i>
+                                <span class="text-xs font-bold text-charcoal">إرسال ملف</span>
+                                <input type="file" id="chat-file-input" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Micro-note about vibration browser limits -->
+                    <div class="px-4 py-1 bg-sand/40 border-t border-gold/10 text-[10px] text-muted text-center">
+                        <i class="fa-solid fa-circle-info text-gold/80 ml-1"></i>
+                        ملاحظة: اهتزاز "أريد نحجي" يعمل أثناء فتح الصفحة على متصفحات الأندرويد الداعمة؛ الاهتزاز الصامت بالخلفية عند قفل الشاشة يتطلب تطبيقاً أصلياً.
+                    </div>
+
+                    <!-- Chat Input Area -->
+                    <form id="chat-form" class="p-3 sm:p-4 bg-white/90 border-t border-gold/20 flex items-end gap-2">
+                        <!-- Sticker / Emoji / Media Toggle -->
+                        <button type="button" id="toggle-chat-drawer-btn" title="ملصقات، إيموجي، صور، صوت وملفات"
+                            class="w-11 h-11 shrink-0 rounded-2xl bg-sand/80 hover:bg-gold/20 text-charcoal transition flex items-center justify-center">
+                            <i class="fa-regular fa-face-smile-wink text-lg"></i>
+                        </button>
+
+                        <!-- Disappearing Message Timer Selector -->
+                        <div class="relative shrink-0">
+                            <select id="chat-ttl-select" title="مؤقت اختفاء الرسالة بعد القراءة"
+                                class="h-11 pr-2.5 pl-1 rounded-2xl bg-sand/80 hover:bg-gold/20 border border-gold/25 text-[11px] font-bold text-charcoal focus:outline-none focus:ring-2 focus:ring-gold/40 cursor-pointer">
+                                <option value="0">⏱ بدون</option>
+                                <option value="10">⏳ 10 ث</option>
+                                <option value="30">⏳ 30 ث</option>
+                                <option value="60">⏳ 1 د</option>
+                                <option value="300">⏳ 5 د</option>
+                            </select>
+                        </div>
+
+                        <textarea id="chat-input" rows="1" placeholder="اكتب رسالتك هنا..."
+                            class="flex-1 resize-none px-4 py-3 rounded-2xl border border-gold/30 bg-cream/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold/40 text-sm max-h-28 leading-relaxed"></textarea>
+                        <button type="submit" id="chat-send-btn"
+                            class="w-11 h-11 shrink-0 rounded-2xl bg-charcoal hover:bg-goldDark text-cream shadow-md transition flex items-center justify-center">
+                            <i class="fa-solid fa-paper-plane text-sm -scale-x-100"></i>
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <!-- Mobile Bottom Navigation -->
+        <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 glass-card border-t border-gold/20 px-1 py-2 flex justify-around items-center">
+            <button data-tab="dashboard" class="nav-tab mobile-nav-tab flex flex-col items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-medium transition">
+                <i class="fa-solid fa-house text-base"></i>
+                <span>الرئيسية</span>
+            </button>
+            <button data-tab="timeline" class="nav-tab mobile-nav-tab flex flex-col items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-medium transition">
+                <i class="fa-solid fa-clock-rotate-left text-base"></i>
+                <span>الذكريات</span>
+            </button>
+            <button data-tab="gallery" class="nav-tab mobile-nav-tab flex flex-col items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-medium transition">
+                <i class="fa-regular fa-images text-base"></i>
+                <span>الصور</span>
+            </button>
+            <button data-tab="letters" class="nav-tab mobile-nav-tab flex flex-col items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-medium transition">
+                <i class="fa-regular fa-envelope text-base"></i>
+                <span>الرسائل</span>
+            </button>
+            <button data-tab="chat" class="nav-tab mobile-nav-tab flex flex-col items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-medium transition">
+                <i class="fa-regular fa-comments text-base"></i>
+                <span>محادثة</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- Memory Modal -->
+    <div id="memory-modal" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden fade-in">
+            <div class="px-6 py-4 bg-sand/70 border-b border-gold/20 flex items-center justify-between">
+                <h3 id="memory-modal-title" class="font-bold text-lg text-charcoal">إضافة ذكرى جديدة</h3>
+                <button onclick="closeModal('memory-modal')" class="text-muted hover:text-charcoal"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="memory-form" class="p-6 space-y-4">
+                <input type="hidden" id="memory-id">
+                <div>
+                    <label class="block text-sm font-medium mb-1">عنوان الذكرى</label>
+                    <input type="text" id="memory-title" required placeholder="مثال: أول لقاء النا"
+                        class="w-full px-4 py-2.5 rounded-xl border border-gold/30 focus:outline-none focus:ring-2 focus:ring-gold/40">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">التاريخ</label>
+                    <input type="date" id="memory-date" required
+                        class="w-full px-4 py-2.5 rounded-xl border border-gold/30 focus:outline-none focus:ring-2 focus:ring-gold/40">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">القصة / الوصف</label>
+                    <textarea id="memory-desc" rows="3" required placeholder="اكتب تفاصيل هذا اليوم الجميل..."
+                        class="w-full px-4 py-2.5 rounded-xl border border-gold/30 focus:outline-none focus:ring-2 focus:ring-gold/40"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">صورة اختيارية (رابط أو رفع ملف)</label>
+                    <input type="file" id="memory-image-file" accept="image/*"
+                        class="w-full text-sm text-muted file:ml-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-gold/15 file:text-goldDark file:font-medium hover:file:bg-gold/25">
+                    <input type="url" id="memory-image-url" placeholder="أو ضع رابط صورة مباشر (https://...)"
+                        class="w-full mt-2 px-4 py-2 rounded-xl border border-gold/30 text-sm focus:outline-none focus:ring-2 focus:ring-gold/40" dir="ltr">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('memory-modal')" class="px-5 py-2.5 rounded-xl bg-sand text-charcoal text-sm font-medium">إلغاء</button>
+                    <button type="submit" id="memory-save-btn" class="px-6 py-2.5 rounded-xl bg-charcoal hover:bg-goldDark text-cream text-sm font-medium transition">حفظ الذكرى</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Photo Modal -->
+    <div id="photo-modal" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden fade-in">
+            <div class="px-6 py-4 bg-sand/70 border-b border-gold/20 flex items-center justify-between">
+                <h3 class="font-bold text-lg text-charcoal">إضافة صورة إلى المعرض</h3>
+                <button onclick="closeModal('photo-modal')" class="text-muted hover:text-charcoal"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="photo-form" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-1">اختر الصورة</label>
+                    <input type="file" id="photo-file" accept="image/*"
+                        class="w-full text-sm text-muted file:ml-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-gold/15 file:text-goldDark file:font-medium hover:file:bg-gold/25">
+                    <input type="url" id="photo-url" placeholder="أو رابط صورة مباشر (https://...)"
+                        class="w-full mt-2 px-4 py-2 rounded-xl border border-gold/30 text-sm focus:outline-none focus:ring-2 focus:ring-gold/40" dir="ltr">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">تعليق على الصورة</label>
+                    <input type="text" id="photo-caption" required placeholder="لحظة لا تُنسى..."
+                        class="w-full px-4 py-2.5 rounded-xl border border-gold/30 focus:outline-none focus:ring-2 focus:ring-gold/40">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">التاريخ</label>
+                    <input type="date" id="photo-date" required
+                        class="w-full px-4 py-2.5 rounded-xl border border-gold/30 focus:outline-none focus:ring-2 focus:ring-gold/40">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('photo-modal')" class="px-5 py-2.5 rounded-xl bg-sand text-charcoal text-sm font-medium">إلغاء</button>
+                    <button type="submit" id="photo-save-btn" class="px-6 py-2.5 rounded-xl bg-charcoal hover:bg-goldDark text-cream text-sm font-medium transition">إضافة للمعرض</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Letter Modal -->
+    <div id="letter-modal" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden fade-in">
+            <div class="px-6 py-4 bg-sand/70 border-b border-gold/20 flex items-center justify-between">
+                <h3 class="font-bold text-lg text-charcoal">كتابة رسالة أو خاطرة</h3>
+                <button onclick="closeModal('letter-modal')" class="text-muted hover:text-charcoal"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="letter-form" class="p-6 space-y-4">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-sm font-medium mb-1">الكاتب</label>
+                        <select id="letter-author" class="w-full px-4 py-2.5 rounded-xl border border-gold/30 bg-white focus:outline-none focus:ring-2 focus:ring-gold/40">
+                            <option value="حسين">حسين</option>
+                            <option value="رانيا">رانيا</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">التاريخ</label>
+                        <input type="date" id="letter-date" required
+                            class="w-full px-4 py-2.5 rounded-xl border border-gold/30 focus:outline-none focus:ring-2 focus:ring-gold/40">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">الرسالة</label>
+                    <textarea id="letter-content" rows="5" required placeholder="اكتب ما في قلبك هنا..."
+                        class="w-full px-4 py-2.5 rounded-xl border border-gold/30 font-poetic text-lg leading-relaxed focus:outline-none focus:ring-2 focus:ring-gold/40"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('letter-modal')" class="px-5 py-2.5 rounded-xl bg-sand text-charcoal text-sm font-medium">إلغاء</button>
+                    <button type="submit" id="letter-save-btn" class="px-6 py-2.5 rounded-xl bg-charcoal hover:bg-goldDark text-cream text-sm font-medium transition">إرسال وحفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl overflow-hidden fade-in">
+            <div class="px-6 py-4 bg-sand/70 border-b border-gold/20 flex items-center justify-between">
+                <h3 class="font-bold text-lg text-charcoal">الإعدادات</h3>
+                <button onclick="closeModal('settings-modal')" class="text-muted hover:text-charcoal"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="settings-form" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-1">تاريخ بداية قصتنا (لعداد الأيام)</label>
+                    <input type="date" id="settings-start-date" required
+                        class="w-full px-4 py-2.5 rounded-xl border border-gold/30 focus:outline-none focus:ring-2 focus:ring-gold/40">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">العبارة الترحيبية</label>
+                    <input type="text" id="settings-quote"
+                        class="w-full px-4 py-2.5 rounded-xl border border-gold/30 focus:outline-none focus:ring-2 focus:ring-gold/40">
+                </div>
+                <div class="pt-2 border-t border-gold/15 flex items-center justify-between gap-3">
+                    <div>
+                        <div class="text-sm font-medium text-charcoal">إشعارات المحادثة للهاتف</div>
+                        <div class="text-xs text-muted">تنبيه وصوت لطيف عند وصول رسالة جديدة</div>
+                    </div>
+                    <button type="button" id="settings-notif-btn"
+                        class="px-4 py-2 rounded-xl bg-sand hover:bg-gold/20 text-charcoal text-xs font-bold transition">
+                        تفعيل الإشعارات
+                    </button>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('settings-modal')" class="px-5 py-2.5 rounded-xl bg-sand text-charcoal text-sm font-medium">إلغاء</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-charcoal hover:bg-goldDark text-cream text-sm font-medium transition">حفظ التغييرات</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('lightbox-modal')">
+        <button class="absolute top-5 left-5 text-white/80 hover:text-white text-2xl"><i class="fa-solid fa-xmark"></i></button>
+        <div class="max-w-4xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto rounded-2xl shadow-2xl object-contain">
+            <div class="mt-4 text-center text-white">
+                <p id="lightbox-caption" class="text-lg font-medium"></p>
+                <p id="lightbox-date" class="text-sm text-gold mt-1"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Delete Modal -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-sm p-6 text-center shadow-2xl fade-in">
+            <div class="w-14 h-14 mx-auto rounded-full bg-red-50 text-red-600 flex items-center justify-center text-2xl mb-4">
+                <i class="fa-regular fa-trash-can"></i>
+            </div>
+            <h3 class="font-bold text-lg text-charcoal mb-2">تأكيد الحذف</h3>
+            <p class="text-sm text-muted mb-6">هل أنت متأكد من رغبتك في حذف هذا العنصر؟ لا يمكن التراجع عن هذا الإجراء.</p>
+            <div class="flex justify-center gap-3">
+                <button onclick="closeModal('confirm-modal')" class="px-5 py-2.5 rounded-xl bg-sand text-charcoal text-sm font-medium">إلغاء</button>
+                <button id="confirm-delete-btn" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-medium transition">نعم، احذف</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FIREBASE & APP LOGIC ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged,
+            signInWithCustomToken,
+            signInAnonymously
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            addDoc,
+            setDoc,
+            updateDoc,
+            deleteDoc,
+            onSnapshot,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import {
+            getStorage,
+            ref as storageRef,
+            uploadBytes,
+            getDownloadURL
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
+
+        // Environment globals
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'hussein-rania-app';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        let app, auth, db, storage;
+        let currentUser = null;
+        let unsubscribers = [];
+
+        // State
+        let appSettings = {
+            startDate: '2024-01-01',
+            quote: '"في كل يوم يمر، تزداد حكايتنا جمالاً ويبقى حبنا هو الملاذ الأجمل."'
+        };
+        let memoriesData = [];
+        let photosData = [];
+        let lettersData = [];
+        let chatMessagesData = [];
+        let currentChatSender = 'حسين';
+        let pendingDeleteAction = null;
+
+        // New Chat Feature State
+        let notificationsEnabled = false;
+        let knownChatIds = new Set();
+        let initialChatLoaded = false;
+        let deletingMessageIds = new Set();
+        let countdownIntervalId = null;
+        let vibrationIntervalId = null;
+        let lastTalkSignalKey = null;
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let isRecordingVoice = false;
+
+        // Curated Romantic Stickers & Emojis
+        const ROMANTIC_STICKERS = [
+            { id: 'hearts', label: 'أحبك', emoji: '💖', bg: 'from-rose-100 to-amber-50' },
+            { id: 'rose', label: 'وردة لك', emoji: '🌹', bg: 'from-red-50 to-rose-100' },
+            { id: 'hug', label: 'عناق دافئ', emoji: '🤗', bg: 'from-amber-50 to-orange-100' },
+            { id: 'miss', label: 'اشتقتلك', emoji: '🥺', bg: 'from-purple-50 to-pink-50' },
+            { id: 'coffee', label: 'قهوة سوية', emoji: '☕', bg: 'from-amber-100 to-stone-100' },
+            { id: 'goodnight', label: 'ليلة سعيدة', emoji: '🌙', bg: 'from-indigo-100 to-slate-100' },
+        ];
+        const CURATED_EMOJIS = [
+            '❤️','💕','💖','💗','💘','💞','🥰','😍','😘','🥺',
+            '🌹','🌷','🌸','✨','🌙','⭐','☕','🍫','🎶','💌',
+            '🤗','😊','😄','😉','🙈','🤍','👑','💎','🔥','🕊️'
+        ];
+
+        // UI Helpers
+        window.showToast = (message, type = 'success') => {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const colors = type === 'error'
+                ? 'bg-red-600 text-white'
+                : 'bg-charcoal text-cream border border-gold/40';
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg text-sm font-medium text-center fade-in ${colors}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        };
+
+        window.closeModal = (id) => {
+            const el = document.getElementById(id);
+            if (el) el.classList.add('hidden');
+        };
+
+        window.openSettingsModal = () => {
+            document.getElementById('settings-start-date').value = appSettings.startDate || '';
+            document.getElementById('settings-quote').value = appSettings.quote || '';
+            document.getElementById('settings-modal').classList.remove('hidden');
+        };
+
+        window.openMemoryModal = (memory = null) => {
+            document.getElementById('memory-form').reset();
+            if (memory && memory.id) {
+                document.getElementById('memory-modal-title').textContent = 'تعديل الذكرى';
+                document.getElementById('memory-id').value = memory.id;
+                document.getElementById('memory-title').value = memory.title || '';
+                document.getElementById('memory-date').value = memory.date || '';
+                document.getElementById('memory-desc').value = memory.description || '';
+                document.getElementById('memory-image-url').value = memory.imageUrl && !memory.imageUrl.startsWith('data:') ? memory.imageUrl : '';
+            } else {
+                document.getElementById('memory-modal-title').textContent = 'إضافة ذكرى جديدة';
+                document.getElementById('memory-id').value = '';
+                document.getElementById('memory-date').value = new Date().toISOString().split('T')[0];
+            }
+            document.getElementById('memory-modal').classList.remove('hidden');
+        };
+
+        window.openPhotoModal = () => {
+            document.getElementById('photo-form').reset();
+            document.getElementById('photo-date').value = new Date().toISOString().split('T')[0];
+            document.getElementById('photo-modal').classList.remove('hidden');
+        };
+
+        window.openLetterModal = () => {
+            document.getElementById('letter-form').reset();
+            document.getElementById('letter-date').value = new Date().toISOString().split('T')[0];
+            document.getElementById('letter-modal').classList.remove('hidden');
+        };
+
+        window.openLightbox = (url, caption, date) => {
+            document.getElementById('lightbox-img').src = url;
+            document.getElementById('lightbox-caption').textContent = caption || '';
+            document.getElementById('lightbox-date').textContent = date || '';
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        };
+
+        function askConfirmDelete(actionFn) {
+            pendingDeleteAction = actionFn;
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        document.getElementById('confirm-delete-btn').addEventListener('click', async () => {
+            if (pendingDeleteAction) {
+                await pendingDeleteAction();
+                pendingDeleteAction = null;
+            }
+            closeModal('confirm-modal');
+        });
+
+        // Compress image to fit nicely inside Firestore doc (max ~700KB data URL)
+        function fileToCompressedDataUrl(file, maxWidth = 1000, quality = 0.72) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let { width, height } = img;
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Tabs Switching
+        window.switchTab = (tabName) => {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                const isTarget = btn.dataset.tab === tabName;
+                if (btn.classList.contains('mobile-nav-tab')) {
+                    btn.classList.toggle('text-goldDark', isTarget);
+                    btn.classList.toggle('text-muted', !isTarget);
+                    btn.classList.toggle('bg-gold/10', isTarget);
+                } else {
+                    btn.classList.toggle('bg-white', isTarget);
+                    btn.classList.toggle('text-charcoal', isTarget);
+                    btn.classList.toggle('shadow-sm', isTarget);
+                    btn.classList.toggle('text-muted', !isTarget);
+                }
+            });
+
+            if (tabName === 'chat') {
+                scrollChatToBottom(false);
+                markUnreadDisappearingMessages();
+            }
+        };
+
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // Counter Logic
+        function updateCounter() {
+            const start = new Date(appSettings.startDate + 'T00:00:00');
+            const now = new Date();
+            if (isNaN(start.getTime())) return;
+
+            document.getElementById('display-start-date').textContent = appSettings.startDate;
+            document.getElementById('welcome-quote').textContent = appSettings.quote;
+
+            let diffMs = now - start;
+            if (diffMs < 0) diffMs = 0;
+
+            let years = now.getFullYear() - start.getFullYear();
+            let months = now.getMonth() - start.getMonth();
+            let days = now.getDate() - start.getDate();
+
+            if (days < 0) {
+                months -= 1;
+                const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+                days += prevMonth.getDate();
+            }
+            if (months < 0) {
+                years -= 1;
+                months += 12;
+            }
+            if (years < 0) { years = 0; months = 0; days = 0; }
+
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+
+            document.getElementById('cnt-years').textContent = years;
+            document.getElementById('cnt-months').textContent = months;
+            document.getElementById('cnt-days').textContent = days;
+            document.getElementById('cnt-hours').textContent = hours;
+            document.getElementById('cnt-minutes').textContent = minutes;
+        }
+        setInterval(updateCounter, 15000);
+
+        // Render Functions
+        function renderMemories() {
+            const container = document.getElementById('timeline-list');
+            document.getElementById('stat-memories').textContent = memoriesData.length;
+
+            if (memoriesData.length === 0) {
+                container.innerHTML = `
+                    <div class="glass-card rounded-3xl p-10 text-center text-muted">
+                        <i class="fa-regular fa-calendar-plus text-4xl text-gold/50 mb-3"></i>
+                        <p>لا توجد ذكريات مضافة بعد. ابدأ بإضافة أول ذكرى جميلة!</p>
+                    </div>`;
+                return;
+            }
+
+            const sorted = [...memoriesData].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+            container.innerHTML = sorted.map((m, idx) => {
+                const isEven = idx % 2 === 0;
+                const imgHtml = m.imageUrl
+                    ? `<img src="${m.imageUrl}" alt="${escapeHtml(m.title)}" onclick="openLightbox('${m.imageUrl}', '${escapeJs(m.title)}', '${m.date}')" class="w-full h-52 object-cover rounded-2xl mt-3 cursor-pointer hover:opacity-95 transition" onerror="this.style.display='none'">`
+                    : '';
+                return `
+                    <div class="relative flex flex-col sm:flex-row ${isEven ? 'sm:flex-row-reverse' : ''} items-start sm:items-center gap-4 fade-in">
+                        <!-- Dot -->
+                        <div class="absolute right-2.5 sm:right-1/2 sm:translate-x-1/2 top-5 w-3.5 h-3.5 rounded-full bg-gold border-4 border-cream z-10"></div>
+
+                        <div class="w-full sm:w-[46%] pr-10 sm:pr-0">
+                            <div class="glass-card rounded-3xl p-5 shadow-sm hover:shadow-md transition">
+                                <div class="flex items-start justify-between gap-2 mb-2">
+                                    <div>
+                                        <span class="inline-block px-3 py-0.5 rounded-full bg-gold/15 text-goldDark text-xs font-medium mb-1.5">${escapeHtml(m.date || '')}</span>
+                                        <h4 class="font-bold text-lg text-charcoal">${escapeHtml(m.title || '')}</h4>
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <button onclick='window.openMemoryModal(${JSON.stringify({id: m.id, title: m.title, date: m.date, description: m.description, imageUrl: m.imageUrl && !m.imageUrl.startsWith("data:") ? m.imageUrl : ""})})'
+                                            class="w-8 h-8 rounded-lg hover:bg-sand text-muted hover:text-charcoal transition flex items-center justify-center" title="تعديل">
+                                            <i class="fa-solid fa-pen text-xs"></i>
+                                        </button>
+                                        <button onclick="window.deleteMemory('${m.id}')"
+                                            class="w-8 h-8 rounded-lg hover:bg-red-50 text-muted hover:text-red-600 transition flex items-center justify-center" title="حذف">
+                                            <i class="fa-regular fa-trash-can text-xs"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-muted leading-relaxed whitespace-pre-line">${escapeHtml(m.description || '')}</p>
+                                ${imgHtml}
+                            </div>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid');
+            document.getElementById('stat-photos').textContent = photosData.length;
+
+            if (photosData.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full glass-card rounded-3xl p-10 text-center text-muted">
+                        <i class="fa-regular fa-images text-4xl text-gold/50 mb-3"></i>
+                        <p>معرض الصور فارغ حالياً. أضف أول صورة تجمعكما!</p>
+                    </div>`;
+                return;
+            }
+
+            const sorted = [...photosData].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+            grid.innerHTML = sorted.map(p => `
+                <div class="glass-card rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition group fade-in flex flex-col">
+                    <div class="relative aspect-square overflow-hidden bg-sand">
+                        <img src="${p.url}" alt="${escapeHtml(p.caption)}"
+                            onclick="openLightbox('${p.url}', '${escapeJs(p.caption)}', '${p.date}')"
+                            class="w-full h-full object-cover cursor-pointer group-hover:scale-105 transition duration-500"
+                            onerror="this.src='https://placehold.co/600x600/F2EBE1/A6803B?text=Hussein+%26+Rania'">
+                        <button onclick="window.deletePhoto('${p.id}')"
+                            class="absolute top-3 left-3 w-9 h-9 rounded-full bg-white/85 hover:bg-red-600 text-red-600 hover:text-white shadow transition flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100" title="حذف الصورة">
+                            <i class="fa-regular fa-trash-can text-sm"></i>
+                        </button>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between">
+                        <p class="font-medium text-charcoal text-sm">${escapeHtml(p.caption || '')}</p>
+                        <span class="text-xs text-goldDark mt-2 block">${escapeHtml(p.date || '')}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderLetters() {
+            const list = document.getElementById('letters-list');
+            document.getElementById('stat-letters').textContent = lettersData.length;
+
+            if (lettersData.length === 0) {
+                list.innerHTML = `
+                    <div class="col-span-full glass-card rounded-3xl p-10 text-center text-muted">
+                        <i class="fa-regular fa-envelope-open text-4xl text-gold/50 mb-3"></i>
+                        <p>لا توجد رسائل بعد. اكتب أول خاطرة من القلب!</p>
+                    </div>`;
+                return;
+            }
+
+            const sorted = [...lettersData].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+            list.innerHTML = sorted.map(l => {
+                const isHussein = l.author === 'حسين';
+                return `
+                    <div class="glass-card rounded-3xl p-6 shadow-sm hover:shadow-md transition relative fade-in border-r-4 ${isHussein ? 'border-r-charcoal' : 'border-r-roseSoft'}">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold ${isHussein ? 'bg-charcoal text-cream' : 'bg-roseSoft/30 text-charcoal'}">
+                                    ${isHussein ? 'ح' : 'ر'}
+                                </div>
+                                <div>
+                                    <div class="font-bold text-sm text-charcoal">من: ${escapeHtml(l.author)}</div>
+                                    <div class="text-xs text-muted">${escapeHtml(l.date || '')}</div>
+                                </div>
+                            </div>
+                            <button onclick="window.deleteLetter('${l.id}')" class="w-8 h-8 rounded-lg hover:bg-red-50 text-muted hover:text-red-600 transition flex items-center justify-center" title="حذف">
+                                <i class="fa-regular fa-trash-can text-xs"></i>
+                            </button>
+                        </div>
+                        <p class="font-poetic text-xl leading-relaxed text-charcoal whitespace-pre-line">${escapeHtml(l.content || '')}</p>
+                    </div>`;
+            }).join('');
+        }
+
+        // Open Chat Logic
+        function setChatSender(sender) {
+            currentChatSender = sender;
+            const btnH = document.getElementById('sender-btn-hussein');
+            const btnR = document.getElementById('sender-btn-rania');
+            if (sender === 'حسين') {
+                btnH.className = 'chat-sender-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition bg-charcoal text-cream shadow-sm';
+                btnR.className = 'chat-sender-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition text-muted hover:text-charcoal';
+            } else {
+                btnR.className = 'chat-sender-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition bg-roseSoft text-charcoal shadow-sm';
+                btnH.className = 'chat-sender-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition text-muted hover:text-charcoal';
+            }
+            markUnreadDisappearingMessages();
+        }
+
+        document.querySelectorAll('.chat-sender-btn').forEach(btn => {
+            btn.addEventListener('click', () => setChatSender(btn.dataset.sender));
+        });
+
+        function formatChatTime(timestamp) {
+            if (!timestamp) return '';
+            const d = new Date(timestamp);
+            const dateStr = d.toLocaleDateString('ar-IQ', { month: 'short', day: 'numeric' });
+            const timeStr = d.toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' });
+            return `${dateStr} • ${timeStr}`;
+        }
+
+        function scrollChatToBottom(smooth = true) {
+            const container = document.getElementById('chat-messages');
+            if (!container) return;
+            requestAnimationFrame(() => {
+                container.scrollTo({
+                    top: container.scrollHeight,
+                    behavior: smooth ? 'smooth' : 'auto'
+                });
+            });
+        }
+
+        // Subtle synthesized chime via Web Audio API (no external audio URL)
+        function playNotificationChime() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
+                osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.14); // A5
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.36);
+            } catch (e) {
+                console.warn('Chime skipped:', e);
+            }
+        }
+
+        function updateNotificationButtonsUI() {
+            const icon = document.getElementById('chat-notif-icon');
+            const settingsBtn = document.getElementById('settings-notif-btn');
+            if (notificationsEnabled) {
+                if (icon) icon.className = 'fa-solid fa-bell text-sm text-goldDark';
+                if (settingsBtn) {
+                    settingsBtn.textContent = 'مفعّلة ✓';
+                    settingsBtn.className = 'px-4 py-2 rounded-xl bg-gold/20 text-goldDark border border-gold/40 text-xs font-bold transition';
+                }
+            } else {
+                if (icon) icon.className = 'fa-regular fa-bell-slash text-sm text-muted';
+                if (settingsBtn) {
+                    settingsBtn.textContent = 'تفعيل الإشعارات';
+                    settingsBtn.className = 'px-4 py-2 rounded-xl bg-sand hover:bg-gold/20 text-charcoal text-xs font-bold transition';
+                }
+            }
+        }
+
+        async function toggleNotifications() {
+            if (notificationsEnabled) {
+                notificationsEnabled = false;
+                updateNotificationButtonsUI();
+                showToast('تم إيقاف إشعارات المحادثة');
+                return;
+            }
+            if (!('Notification' in window)) {
+                showToast('متصفحك لا يدعم إشعارات النظام', 'error');
+                return;
+            }
+            try {
+                let perm = Notification.permission;
+                if (perm !== 'granted') {
+                    perm = await Notification.requestPermission();
+                }
+                if (perm === 'granted') {
+                    notificationsEnabled = true;
+                    playNotificationChime();
+                    showToast('تم تفعيل إشعارات الهاتف بنجاح');
+                } else {
+                    showToast('يرجى السماح بالإشعارات من إعدادات المتصفح', 'error');
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('تعذر تفعيل الإشعارات', 'error');
+            }
+            updateNotificationButtonsUI();
+        }
+
+        function triggerIncomingNotification(msg) {
+            if (!notificationsEnabled || msg.sender === currentChatSender) return;
+            playNotificationChime();
+            if ('Notification' in window && Notification.permission === 'granted') {
+                let body = msg.text || '';
+                if (msg.type === 'sticker') body = `ملصق: ${msg.stickerLabel || msg.stickerEmoji || '❤️'}`;
+                else if (msg.type === 'image') body = 'أرسل/ت صورة جديدة 📷';
+                else if (msg.type === 'audio') body = 'أرسل/ت رسالة صوتية 🎤';
+                else if (msg.type === 'file') body = `أرسل/ت ملف: ${msg.fileName || 'ملف'}`;
+                try {
+                    new Notification(`رسالة جديدة من ${msg.sender}`, {
+                        body: body.slice(0, 120),
+                        tag: `hr-chat-${msg.id}`
+                    });
+                } catch (e) {
+                    console.warn('Notification error:', e);
+                }
+            }
+        }
+
+        // Disappearing Message Timer Logic
+        function isChatTabVisible() {
+            const tab = document.getElementById('tab-chat');
+            return tab && !tab.classList.contains('hidden');
+        }
+
+        async function markUnreadDisappearingMessages() {
+            if (!currentUser || !isChatTabVisible()) return;
+            const toMark = chatMessagesData.filter(m =>
+                !m.readAt &&
+                m.sender !== currentChatSender
+            );
+            for (const m of toMark) {
+                try {
+                    const nowMs = Date.now();
+                    m.readAt = nowMs;
+                    m.readBy = currentChatSender;
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hr_chat', m.id), {
+                        readAt: nowMs,
+                        readBy: currentChatSender
+                    });
+                } catch (err) {
+                    console.warn('Could not mark readAt:', err);
+                }
+            }
+        }
+
+        function formatRemainingTime(sec) {
+            const s = Math.max(0, Math.ceil(sec));
+            const mm = String(Math.floor(s / 60)).padStart(2, '0');
+            const ss = String(s % 60).padStart(2, '0');
+            return `${mm}:${ss}`;
+        }
+
+        function startCountdownTicker() {
+            if (countdownIntervalId) clearInterval(countdownIntervalId);
+            countdownIntervalId = setInterval(() => {
+                const now = Date.now();
+                chatMessagesData.forEach(msg => {
+                    if (!msg.ttlSeconds || !msg.readAt) return;
+                    const remaining = msg.ttlSeconds - ((now - msg.readAt) / 1000);
+                    const badgeEl = document.getElementById(`ttl-badge-${msg.id}`);
+                    if (badgeEl) {
+                        badgeEl.textContent = `⏳ ${formatRemainingTime(remaining)}`;
+                    }
+                    if (remaining <= 0 && !deletingMessageIds.has(msg.id)) {
+                        deletingMessageIds.add(msg.id);
+                        const bubbleEl = document.getElementById(`chat-msg-${msg.id}`);
+                        if (bubbleEl) {
+                            bubbleEl.style.transition = 'opacity 0.45s ease, transform 0.45s ease';
+                            bubbleEl.style.opacity = '0';
+                            bubbleEl.style.transform = 'scale(0.92)';
+                        }
+                        setTimeout(async () => {
+                            try {
+                                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hr_chat', msg.id));
+                            } catch (e) {
+                                deletingMessageIds.delete(msg.id);
+                            }
+                        }, 450);
+                    }
+                });
+            }, 500);
+        }
+
+        // Silent Vibration Signal: أريد نحجي
+        function startSilentVibration(fromSender) {
+            const banner = document.getElementById('talk-now-banner');
+            const text = document.getElementById('talk-now-banner-text');
+            if (text) text.textContent = `${fromSender} يريد أن يتحدث معك الآن (اهتزاز صامت)`;
+            if (banner) banner.classList.remove('hidden');
+
+            if (vibrationIntervalId) return;
+            const pattern = [400, 200, 400, 200, 600];
+            if (navigator.vibrate) {
+                try { navigator.vibrate(pattern); } catch (e) {}
+            }
+            vibrationIntervalId = setInterval(() => {
+                if (navigator.vibrate) {
+                    try { navigator.vibrate(pattern); } catch (e) {}
+                }
+            }, 2200);
+        }
+
+        function stopSilentVibrationUI() {
+            const banner = document.getElementById('talk-now-banner');
+            if (banner) banner.classList.add('hidden');
+            if (vibrationIntervalId) {
+                clearInterval(vibrationIntervalId);
+                vibrationIntervalId = null;
+            }
+            if (navigator.vibrate) {
+                try { navigator.vibrate(0); } catch (e) {}
+            }
+        }
+
+        async function sendTalkNowSignal() {
+            if (!currentUser) return;
+            try {
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'signals', 'talkNow'), {
+                    from: currentChatSender,
+                    timestamp: serverTimestamp(),
+                    clientTime: Date.now(),
+                    active: true
+                });
+                showToast('تم إرسال نبضة الاهتزاز الصامت للطرف الآخر');
+            } catch (err) {
+                console.error(err);
+                showToast('تعذر إرسال إشارة "أريد نحجي"', 'error');
+            }
+        }
+
+        async function dismissTalkNowSignal() {
+            stopSilentVibrationUI();
+            if (!currentUser) return;
+            try {
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'signals', 'talkNow'), {
+                    from: currentChatSender,
+                    timestamp: serverTimestamp(),
+                    clientTime: Date.now(),
+                    active: false
+                });
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function renderChat() {
+            const container = document.getElementById('chat-messages');
+            if (!container) return;
+
+            if (chatMessagesData.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center text-muted py-12">
+                        <div class="w-16 h-16 rounded-full bg-gold/10 text-gold flex items-center justify-center text-2xl mb-3">
+                            <i class="fa-regular fa-comments"></i>
+                        </div>
+                        <p class="font-medium text-charcoal">ابدأ أول رسالة في المحادثة المفتوحة</p>
+                        <p class="text-xs mt-1">كل رسالة ترسلها هنا ستظهر فوراً للطرف الآخر</p>
+                    </div>`;
+                return;
+            }
+
+            const sorted = [...chatMessagesData].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+            container.innerHTML = sorted.map(msg => {
+                const isHussein = msg.sender === 'حسين';
+                const canDelete = msg.sender === currentChatSender;
+                const alignClass = isHussein ? 'items-start' : 'items-end';
+                const bubbleClass = isHussein
+                    ? 'bg-charcoal text-cream rounded-2xl rounded-tr-sm'
+                    : 'bg-white text-charcoal border border-roseSoft/50 rounded-2xl rounded-tl-sm shadow-sm';
+                const deleteBtn = canDelete
+                    ? `<button onclick="window.deleteChatMessage('${msg.id}')" title="حذف الرسالة"
+                        class="text-muted hover:text-red-600 transition px-1.5 py-0.5 rounded opacity-60 hover:opacity-100">
+                        <i class="fa-regular fa-trash-can text-[11px]"></i>
+                       </button>`
+                    : '';
+
+                let readReceiptHtml = '';
+                if (msg.sender === currentChatSender) {
+                    if (msg.readAt) {
+                        const readerName = msg.readBy || (msg.sender === 'حسين' ? 'رانيا' : 'حسين');
+                        const readTime = new Date(msg.readAt).toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' });
+                        readReceiptHtml = `
+                            <div class="mt-1 px-1 flex items-center gap-1 text-[10px] font-medium text-emerald-700">
+                                <i class="fa-solid fa-check-double text-[10px]"></i>
+                                <span>تمت القراءة بواسطة ${escapeHtml(readerName)}</span>
+                                <span class="text-muted/80">• ${readTime}</span>
+                            </div>`;
+                    } else {
+                        readReceiptHtml = `
+                            <div class="mt-1 px-1 flex items-center gap-1 text-[10px] text-muted/80">
+                                <i class="fa-solid fa-check text-[10px]"></i>
+                                <span>تم الإرسال</span>
+                            </div>`;
+                    }
+                }
+
+                let ttlBadge = '';
+                if (msg.ttlSeconds > 0) {
+                    if (msg.readAt) {
+                        const rem = msg.ttlSeconds - ((Date.now() - msg.readAt) / 1000);
+                        ttlBadge = `<span id="ttl-badge-${msg.id}" class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">⏳ ${formatRemainingTime(rem)}</span>`;
+                    } else {
+                        ttlBadge = `<span id="ttl-badge-${msg.id}" class="inline-flex items-center px-2 py-0.5 rounded-full bg-gold/15 text-goldDark text-[10px] font-bold">⏳ ${formatRemainingTime(msg.ttlSeconds)}</span>`;
+                    }
+                }
+
+                let innerContent = '';
+                if (msg.type === 'sticker') {
+                    innerContent = `
+                        <div class="flex flex-col items-center justify-center p-3 rounded-2xl bg-gradient-to-br ${msg.stickerBg || 'from-rose-100 to-amber-50'} border border-gold/25 shadow-sm min-w-[120px]">
+                            <div class="text-5xl animate-bounce" style="animation-duration: 2.2s;">${escapeHtml(msg.stickerEmoji || '💖')}</div>
+                            <span class="mt-1.5 text-xs font-bold text-charcoal">${escapeHtml(msg.stickerLabel || '')}</span>
+                        </div>`;
+                } else if (msg.type === 'image' && msg.mediaUrl) {
+                    innerContent = `
+                        <div class="overflow-hidden rounded-2xl border border-gold/20 shadow-sm max-w-[260px] bg-white">
+                            <img src="${msg.mediaUrl}" alt="صورة" onclick="openLightbox('${msg.mediaUrl}', 'صورة من ${escapeJs(msg.sender)}', '${escapeJs(formatChatTime(msg.createdAt))}')"
+                                class="w-full max-h-64 object-cover cursor-pointer hover:opacity-95 transition">
+                        </div>`;
+                } else if (msg.type === 'audio' && msg.mediaUrl) {
+                    innerContent = `
+                        <div class="px-3 py-2.5 ${bubbleClass} min-w-[220px]">
+                            <div class="text-[11px] opacity-80 mb-1 flex items-center gap-1"><i class="fa-solid fa-microphone"></i> رسالة صوتية</div>
+                            <audio controls src="${msg.mediaUrl}" class="w-full h-8"></audio>
+                        </div>`;
+                } else if (msg.type === 'file' && msg.mediaUrl) {
+                    innerContent = `
+                        <a href="${msg.mediaUrl}" target="_blank" rel="noopener noreferrer"
+                            class="flex items-center gap-2.5 px-4 py-3 ${bubbleClass} hover:opacity-90 transition max-w-[260px]">
+                            <i class="fa-regular fa-file-lines text-xl text-gold"></i>
+                            <div class="min-w-0">
+                                <div class="text-xs font-bold truncate">${escapeHtml(msg.fileName || 'ملف مرفق')}</div>
+                                <div class="text-[10px] opacity-75">اضغط للفتح أو التحميل</div>
+                            </div>
+                        </a>`;
+                } else {
+                    innerContent = `
+                        <div class="max-w-[82%] sm:max-w-[70%] px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap break-words ${bubbleClass}">
+                            ${escapeHtml(msg.text || '')}
+                        </div>`;
+                }
+
+                return `
+                    <div id="chat-msg-${msg.id}" class="flex flex-col ${alignClass} fade-in">
+                        <div class="flex flex-wrap items-center gap-2 mb-1 px-1">
+                            <span class="text-[11px] font-bold ${isHussein ? 'text-charcoal' : 'text-[#A86B6B]'}">${escapeHtml(msg.sender || '')}</span>
+                            <span class="text-[10px] text-muted">${formatChatTime(msg.createdAt)}</span>
+                            ${ttlBadge}
+                            ${deleteBtn}
+                        </div>
+                        ${innerContent}
+                        ${readReceiptHtml}
+                    </div>`;
+            }).join('');
+
+            scrollChatToBottom(true);
+            markUnreadDisappearingMessages();
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, s => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[s]));
+        }
+        function escapeJs(str) {
+            return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ');
+        }
+
+        // Firestore Data Sync (Strict paths following RULE 1 & RULE 2)
+        function startDataListeners() {
+            stopDataListeners();
+            if (!currentUser) return;
+
+            const basePath = ['artifacts', appId, 'public', 'data'];
+
+            // Settings
+            const settingsDoc = doc(db, ...basePath, 'hr_settings', 'main');
+            unsubscribers.push(onSnapshot(settingsDoc, (snap) => {
+                if (snap.exists()) {
+                    const data = snap.data();
+                    if (data.startDate) appSettings.startDate = data.startDate;
+                    if (data.quote) appSettings.quote = data.quote;
+                    updateCounter();
+                }
+            }, (err) => console.error('Settings error:', err)));
+
+            // Memories
+            const memoriesCol = collection(db, ...basePath, 'hr_memories');
+            unsubscribers.push(onSnapshot(memoriesCol, (snap) => {
+                memoriesData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderMemories();
+            }, (err) => console.error('Memories error:', err)));
+
+            // Photos
+            const photosCol = collection(db, ...basePath, 'hr_photos');
+            unsubscribers.push(onSnapshot(photosCol, (snap) => {
+                photosData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderGallery();
+            }, (err) => console.error('Photos error:', err)));
+
+            // Letters
+            const lettersCol = collection(db, ...basePath, 'hr_letters');
+            unsubscribers.push(onSnapshot(lettersCol, (snap) => {
+                lettersData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderLetters();
+            }, (err) => console.error('Letters error:', err)));
+
+            // Open Chat Messages (Real-time)
+            const chatCol = collection(db, ...basePath, 'hr_chat');
+            unsubscribers.push(onSnapshot(chatCol, (snap) => {
+                const incoming = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                if (initialChatLoaded) {
+                    incoming.forEach(m => {
+                        if (!knownChatIds.has(m.id)) {
+                            triggerIncomingNotification(m);
+                        }
+                    });
+                }
+                knownChatIds = new Set(incoming.map(m => m.id));
+                initialChatLoaded = true;
+                chatMessagesData = incoming;
+                renderChat();
+            }, (err) => console.error('Chat error:', err)));
+
+            // Silent Vibration Signal Listener (signals/talkNow)
+            const signalDoc = doc(db, ...basePath, 'signals', 'talkNow');
+            unsubscribers.push(onSnapshot(signalDoc, (snap) => {
+                if (!snap.exists()) return;
+                const data = snap.data();
+                if (data.active && data.from && data.from !== currentChatSender) {
+                    const key = `${data.from}-${data.clientTime || ''}`;
+                    if (lastTalkSignalKey !== key) {
+                        lastTalkSignalKey = key;
+                        startSilentVibration(data.from);
+                    }
+                } else if (!data.active) {
+                    stopSilentVibrationUI();
+                }
+            }, (err) => console.error('Signal error:', err)));
+        }
+
+        function stopDataListeners() {
+            unsubscribers.forEach(fn => fn());
+            unsubscribers = [];
+        }
+
+        // CRUD Handlers
+        window.deleteMemory = (id) => {
+            askConfirmDelete(async () => {
+                try {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hr_memories', id));
+                    showToast('تم حذف الذكرى');
+                } catch (e) {
+                    showToast('حدث خطأ أثناء الحذف', 'error');
+                }
+            });
+        };
+
+        window.deletePhoto = (id) => {
+            askConfirmDelete(async () => {
+                try {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hr_photos', id));
+                    showToast('تم حذف الصورة');
+                } catch (e) {
+                    showToast('حدث خطأ أثناء الحذف', 'error');
+                }
+            });
+        };
+
+        window.deleteLetter = (id) => {
+            askConfirmDelete(async () => {
+                try {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hr_letters', id));
+                    showToast('تم حذف الرسالة');
+                } catch (e) {
+                    showToast('حدث خطأ أثناء الحذف', 'error');
+                }
+            });
+        };
+
+        window.deleteChatMessage = (id) => {
+            askConfirmDelete(async () => {
+                try {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hr_chat', id));
+                    showToast('تم حذف الرسالة من المحادثة');
+                } catch (e) {
+                    showToast('حدث خطأ أثناء حذف الرسالة', 'error');
+                }
+            });
+        };
+
+        // Re-render delete buttons visibility when switching sender
+        document.querySelectorAll('.chat-sender-btn').forEach(btn => {
+            btn.addEventListener('click', () => renderChat());
+        });
+
+        const chatInput = document.getElementById('chat-input');
+        chatInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                document.getElementById('chat-form').requestSubmit();
+            }
+        });
+
+        document.getElementById('chat-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser) return;
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            const ttlSeconds = parseInt(document.getElementById('chat-ttl-select').value || '0', 10);
+            const btn = document.getElementById('chat-send-btn');
+            btn.disabled = true;
+            try {
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'hr_chat'), {
+                    type: 'text',
+                    sender: currentChatSender,
+                    text,
+                    ttlSeconds,
+                    readAt: null,
+                    createdAt: Date.now()
+                });
+                chatInput.value = '';
+                scrollChatToBottom(true);
+            } catch (err) {
+                console.error(err);
+                showToast('تعذر إرسال الرسالة، حاول مجدداً', 'error');
+            } finally {
+                btn.disabled = false;
+                chatInput.focus();
+            }
+        });
+
+        // Sticker / Emoji / Media Drawer Initialization
+        function initChatDrawer() {
+            const stickersPanel = document.getElementById('drawer-panel-stickers');
+            if (stickersPanel) {
+                stickersPanel.innerHTML = ROMANTIC_STICKERS.map(st => `
+                    <button type="button" onclick="window.sendChatSticker('${st.id}')"
+                        class="flex flex-col items-center justify-center p-2.5 rounded-2xl bg-gradient-to-br ${st.bg} hover:scale-105 border border-gold/20 transition shadow-sm">
+                        <span class="text-3xl">${st.emoji}</span>
+                        <span class="text-[11px] font-bold text-charcoal mt-1">${st.label}</span>
+                    </button>
+                `).join('');
+            }
+            const emojiPanel = document.getElementById('drawer-panel-emoji');
+            if (emojiPanel) {
+                emojiPanel.innerHTML = CURATED_EMOJIS.map(em => `
+                    <button type="button" onclick="window.insertChatEmoji('${em}')"
+                        class="p-1.5 rounded-xl hover:bg-sand transition">${em}</button>
+                `).join('');
+            }
+
+            document.getElementById('toggle-chat-drawer-btn').addEventListener('click', () => {
+                document.getElementById('chat-drawer').classList.toggle('hidden');
+            });
+            document.getElementById('close-chat-drawer').addEventListener('click', () => {
+                document.getElementById('chat-drawer').classList.add('hidden');
+            });
+            document.querySelectorAll('.drawer-tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = btn.dataset.drawerTab;
+                    document.querySelectorAll('.drawer-tab-btn').forEach(b => {
+                        const active = b.dataset.drawerTab === target;
+                        b.className = active
+                            ? 'drawer-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-charcoal text-cream transition'
+                            : 'drawer-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold text-muted hover:text-charcoal transition';
+                    });
+                    document.querySelectorAll('.drawer-panel').forEach(p => p.classList.add('hidden'));
+                    document.getElementById(`drawer-panel-${target}`).classList.remove('hidden');
+                });
+            });
+        }
+
+        window.insertChatEmoji = (em) => {
+            chatInput.value += em;
+            chatInput.focus();
+        };
+
+        window.sendChatSticker = async (stickerId) => {
+            if (!currentUser) return;
+            const st = ROMANTIC_STICKERS.find(s => s.id === stickerId);
+            if (!st) return;
+            const ttlSeconds = parseInt(document.getElementById('chat-ttl-select').value || '0', 10);
+            try {
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'hr_chat'), {
+                    type: 'sticker',
+                    sender: currentChatSender,
+                    stickerEmoji: st.emoji,
+                    stickerLabel: st.label,
+                    stickerBg: st.bg,
+                    ttlSeconds,
+                    readAt: null,
+                    createdAt: Date.now()
+                });
+                document.getElementById('chat-drawer').classList.add('hidden');
+                scrollChatToBottom(true);
+            } catch (err) {
+                console.error(err);
+                showToast('تعذر إرسال الملصق', 'error');
+            }
+        };
+
+        async function uploadChatMediaToStorage(file, folder) {
+            if (storage) {
+                const path = `artifacts/${appId}/public/chat/${folder}/${Date.now()}_${file.name}`;
+                const sRef = storageRef(storage, path);
+                await uploadBytes(sRef, file);
+                return await getDownloadURL(sRef);
+            }
+            if (file.type.startsWith('image/')) {
+                return await fileToCompressedDataUrl(file, 900, 0.72);
+            }
+            throw new Error('Storage not initialized');
+        }
+
+        // Send Image / Custom Sticker
+        document.getElementById('chat-image-input').addEventListener('change', async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file || !currentUser) return;
+            const ttlSeconds = parseInt(document.getElementById('chat-ttl-select').value || '0', 10);
+            showToast('جاري رفع الصورة...');
+            try {
+                const mediaUrl = await uploadChatMediaToStorage(file, 'images');
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'hr_chat'), {
+                    type: 'image',
+                    sender: currentChatSender,
+                    mediaUrl,
+                    ttlSeconds,
+                    readAt: null,
+                    createdAt: Date.now()
+                });
+                document.getElementById('chat-drawer').classList.add('hidden');
+                scrollChatToBottom(true);
+            } catch (err) {
+                console.error(err);
+                showToast('تعذر إرسال الصورة', 'error');
+            } finally {
+                e.target.value = '';
+            }
+        });
+
+        // Send File
+        document.getElementById('chat-file-input').addEventListener('change', async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file || !currentUser) return;
+            const ttlSeconds = parseInt(document.getElementById('chat-ttl-select').value || '0', 10);
+            showToast('جاري رفع الملف...');
+            try {
+                const mediaUrl = await uploadChatMediaToStorage(file, 'files');
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'hr_chat'), {
+                    type: 'file',
+                    sender: currentChatSender,
+                    fileName: file.name,
+                    mediaUrl,
+                    ttlSeconds,
+                    readAt: null,
+                    createdAt: Date.now()
+                });
+                document.getElementById('chat-drawer').classList.add('hidden');
+                scrollChatToBottom(true);
+            } catch (err) {
+                console.error(err);
+                showToast('تعذر إرسال الملف', 'error');
+            } finally {
+                e.target.value = '';
+            }
+        });
+
+        // Record & Send Voice Note (MediaRecorder API)
+        document.getElementById('chat-voice-btn').addEventListener('click', async () => {
+            const icon = document.getElementById('chat-voice-icon');
+            const label = document.getElementById('chat-voice-label');
+            if (!isRecordingVoice) {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    showToast('متصفحك لا يدعم تسجيل الصوت', 'error');
+                    return;
+                }
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    audioChunks = [];
+                    mediaRecorder = new MediaRecorder(stream);
+                    mediaRecorder.ondataavailable = (ev) => {
+                        if (ev.data.size > 0) audioChunks.push(ev.data);
+                    };
+                    mediaRecorder.onstop = async () => {
+                        stream.getTracks().forEach(t => t.stop());
+                        const blob = new Blob(audioChunks, { type: 'audio/webm' });
+                        const file = new File([blob], `voice_${Date.now()}.webm`, { type: 'audio/webm' });
+                        const ttlSeconds = parseInt(document.getElementById('chat-ttl-select').value || '0', 10);
+                        showToast('جاري إرسال الرسالة الصوتية...');
+                        try {
+                            const mediaUrl = await uploadChatMediaToStorage(file, 'audio');
+                            await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'hr_chat'), {
+                                type: 'audio',
+                                sender: currentChatSender,
+                                mediaUrl,
+                                ttlSeconds,
+                                readAt: null,
+                                createdAt: Date.now()
+                            });
+                            document.getElementById('chat-drawer').classList.add('hidden');
+                            scrollChatToBottom(true);
+                        } catch (err) {
+                            console.error(err);
+                            showToast('تعذر إرسال التسجيل الصوتي', 'error');
+                        }
+                    };
+                    mediaRecorder.start();
+                    isRecordingVoice = true;
+                    icon.className = 'fa-solid fa-stop text-xl text-red-600 animate-pulse';
+                    label.textContent = 'إيقاف وإرسال';
+                } catch (err) {
+                    showToast('يرجى السماح باستخدام الميكروفون', 'error');
+                }
+            } else {
+                isRecordingVoice = false;
+                icon.className = 'fa-solid fa-microphone text-xl text-charcoal';
+                label.textContent = 'تسجيل رسالة صوتية';
+                if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                    mediaRecorder.stop();
+                }
+            }
+        });
+
+        // Wire up new buttons
+        document.getElementById('chat-notif-toggle').addEventListener('click', toggleNotifications);
+        document.getElementById('settings-notif-btn').addEventListener('click', toggleNotifications);
+        document.getElementById('talk-now-btn').addEventListener('click', sendTalkNowSignal);
+        document.getElementById('stop-vibration-btn').addEventListener('click', dismissTalkNowSignal);
+
+        // ==================== FORMS CRUD (MEMORIES, PHOTOS, LETTERS, SETTINGS) ====================
+        async function resolveImageInput(fileInputId, urlInputId) {
+            const fileInput = document.getElementById(fileInputId);
+            const urlInput = document.getElementById(urlInputId);
+            const file = fileInput && fileInput.files && fileInput.files[0];
+            if (file) {
+                try {
+                    if (storage && currentUser) {
+                        const path = `artifacts/${appId}/public/uploads/${Date.now()}_${file.name}`;
+                        const sRef = storageRef(storage, path);
+                        await uploadBytes(sRef, file);
+                        return await getDownloadURL(sRef);
+                    }
+                } catch (err) {
+                    console.warn('Storage upload failed, falling back to compressed data URL:', err);
+                }
+                return await fileToCompressedDataUrl(file, 900, 0.72);
+            }
+            return urlInput ? urlInput.value.trim() : '';
+        }
+
+        // Add / Edit Memory
+        document.getElementById('memory-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('memory-save-btn');
+            const id = document.getElementById('memory-id').value.trim();
+            const title = document.getElementById('memory-title').value.trim();
+            const date = document.getElementById('memory-date').value;
+            const description = document.getElementById('memory-desc').value.trim();
+            if (!title || !date || !description) return;
+
+            btn.disabled = true;
+            btn.textContent = 'جاري الحفظ...';
+            try {
+                const imageUrl = await resolveImageInput('memory-image-file', 'memory-image-url');
+                const payload = { title, date, description, updatedAt: Date.now() };
+                if (imageUrl) payload.imageUrl = imageUrl;
+
+                if (db && currentUser) {
+                    if (id) {
+                        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hr_memories', id), payload);
+                    } else {
+                        payload.createdAt = Date.now();
+                        await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'hr_memories'), payload);
+                    }
+                } else {
+                    if (id) {
+                        const idx = memoriesData.findIndex(m => m.id === id);
+                        if (idx !== -1) memoriesData[idx] = { ...memoriesData[idx], ...payload };
+                    } else {
+                        memoriesData.push({ id: `local_${Date.now()}`, ...payload, createdAt: Date.now() });
+                    }
+                    renderMemories();
+                }
+                closeModal('memory-modal');
+                showToast(id ? 'تم تعديل الذكرى بنجاح' : 'تمت إضافة الذكرى بنجاح');
+            } catch (err) {
+                console.error(err);
+                showToast('حدث خطأ أثناء حفظ الذكرى', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'حفظ الذكرى';
+            }
+        });
+
+        // Add Photo to Gallery
+        document.getElementById('photo-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('photo-save-btn');
+            const caption = document.getElementById('photo-caption').value.trim();
+            const date = document.getElementById('photo-date').value;
+            if (!caption || !date) return;
+
+            btn.disabled = true;
+            btn.textContent = 'جاري الرفع...';
+            try {
+                const url = await resolveImageInput('photo-file', 'photo-url');
+                if (!url) {
+                    showToast('يرجى اختيار صورة أو وضع رابط صورة مباشر', 'error');
+                    return;
+                }
+                const payload = { url, caption, date, createdAt: Date.now() };
+                if (db && currentUser) {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'hr_photos'), payload);
+                } else {
+                    photosData.push({ id: `local_${Date.now()}`, ...payload });
+                    renderGallery();
+                }
+                closeModal('photo-modal');
+                showToast('تمت إضافة الصورة إلى المعرض ❤️');
+            } catch (err) {
+                console.error(err);
+                showToast('تعذر رفع الصورة، حاول مرة أخرى', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'إضافة للمعرض';
+            }
+        });
+
+        // Add Letter
+        document.getElementById('letter-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('letter-save-btn');
+            const author = document.getElementById('letter-author').value;
+            const date = document.getElementById('letter-date').value;
+            const content = document.getElementById('letter-content').value.trim();
+            if (!content || !date) return;
+
+            btn.disabled = true;
+            try {
+                const payload = { author, date, content, createdAt: Date.now() };
+                if (db && currentUser) {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'hr_letters'), payload);
+                } else {
+                    lettersData.push({ id: `local_${Date.now()}`, ...payload });
+                    renderLetters();
+                }
+                closeModal('letter-modal');
+                showToast('تم حفظ الرسالة بنجاح');
+            } catch (err) {
+                console.error(err);
+                showToast('تعذر حفظ الرسالة', 'error');
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        // Save Settings
+        document.getElementById('settings-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const startDate = document.getElementById('settings-start-date').value;
+            const quote = document.getElementById('settings-quote').value.trim();
+            appSettings.startDate = startDate || appSettings.startDate;
+            if (quote) appSettings.quote = quote;
+            updateCounter();
+
+            try {
+                if (db && currentUser) {
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hr_settings', 'main'), {
+                        startDate: appSettings.startDate,
+                        quote: appSettings.quote,
+                        updatedAt: Date.now()
+                    }, { merge: true });
+                }
+                closeModal('settings-modal');
+                showToast('تم حفظ الإعدادات بنجاح');
+            } catch (err) {
+                console.error(err);
+                showToast('تم تحديث الإعدادات محلياً', 'error');
+            }
+        });
+
+        // Initialize app UI & Firebase Auth
+        document.getElementById('open-settings-btn').addEventListener('click', window.openSettingsModal);
+        document.getElementById('toggle-demo-info').addEventListener('click', () => {
+            document.getElementById('demo-info-box').classList.toggle('hidden');
+        });
+
+        function showScreen(screenId) {
+            document.getElementById('loading-overlay').classList.add('hidden');
+            document.getElementById('login-screen').classList.toggle('hidden', screenId !== 'login');
+            document.getElementById('app-screen').classList.toggle('hidden', screenId !== 'app');
+        }
+
+        document.getElementById('logout-btn').addEventListener('click', async () => {
+            try {
+                if (auth) await signOut(auth);
+                stopDataListeners();
+                showScreen('login');
+            } catch (err) {
+                console.error(err);
+            }
+        });
+
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const errBox = document.getElementById('login-error');
+            errBox.classList.add('hidden');
+            const username = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value.trim();
+
+            if (username === 'احبك' && password === 'حسين') {
+                setChatSender('رانيا');
+                showScreen('app');
+                if (currentUser) {
+                    startDataListeners();
+                    startCountdownTicker();
+                }
+                showToast('أهلاً بكِ يا رانيا ❤️');
+                return;
+            }
+            if (username === 'احبج' && password === 'رانيا') {
+                setChatSender('حسين');
+                showScreen('app');
+                if (currentUser) {
+                    startDataListeners();
+                    startCountdownTicker();
+                }
+                showToast('أهلاً بك يا حسين ❤️');
+                return;
+            }
+
+            try {
+                if (auth && username.includes('@')) {
+                    await signInWithEmailAndPassword(auth, username, password);
+                    return;
+                }
+            } catch (err) {
+                console.error(err);
+            }
+            errBox.textContent = 'اليوزر أو الرمز السري غير صحيح.';
+            errBox.classList.remove('hidden');
+        });
+
+        async function initApp() {
+            initChatDrawer();
+            updateNotificationButtonsUI();
+            updateCounter();
+
+            if (!firebaseConfig) {
+                showScreen('login');
+                return;
+            }
+            try {
+                app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                storage = getStorage(app);
+
+                onAuthStateChanged(auth, (user) => {
+                    currentUser = user;
+                    if (user) {
+                        showScreen('app');
+                        startDataListeners();
+                        startCountdownTicker();
+                    } else {
+                        stopDataListeners();
+                        showScreen('login');
+                    }
+                });
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (err) {
+                if (err && err.code === 'auth/network-request-failed') {
+                    console.warn('Firebase offline/network unavailable. Continuing in local UI mode.');
+                } else {
+                    console.error('Firebase init error:', err);
+                }
+                showScreen('login');
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
